@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ecoshop Taman Kehati — Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Ecoshop <span class="muted">Taman Kehati</span></h1>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button id="nav-products" class="nav-btn">Produk</button>
+        <button id="nav-programs" class="nav-btn">Program Eduwisata</button>
+        <button id="nav-fnb" class="nav-btn">F&B</button>
+        <button id="view-cart" class="cart-btn" aria-label="Lihat keranjang">🛒 <span id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section id="hero" class="hero">
+      <h2>Belanja produk lokal & pesan paket edukasi</h2>
+      <p class="lead">Produk hasil penyulingan kayu putih, hidroponik, pupuk elminor, dan menu herbal dari taman refleksi.</p>
+      <div class="hero-actions">
+        <button id="shop-now" class="btn primary">Belanja Sekarang</button>
+        <button id="book-now" class="btn">Pesan Program Eduwisata</button>
+      </div>
+      <div class="capacity-box" aria-live="polite">
+        <strong>Kapasitas kunjungan harian (rekomendasi):</strong>
+        <div class="capacity-value" id="capacity-value">373</div>
+        <small id="capacity-note">Sistem booking mengalokasikan slot per hari.</small>
+      </div>
+    </section>
+
+    <section id="products" class="panel hidden" aria-labelledby="nav-products-title">
+      <h3 id="nav-products-title">Produk Inovatif</h3>
+      <div class="grid" id="product-list" role="list"></div>
+    </section>
+
+    <section id="programs" class="panel hidden" aria-labelledby="nav-programs-title">
+      <h3 id="nav-programs-title">Program Eduwisata</h3>
+      <div class="programs-grid" id="program-list"></div>
+    </section>
+
+    <section id="fnb" class="panel hidden" aria-labelledby="nav-fnb-title">
+      <h3 id="nav-fnb-title">F&B — Coffeeshop & Teh Herbal</h3>
+      <div class="grid" id="fnb-list" role="list"></div>
+    </section>
+
+  </main>
+
+  <!-- Cart modal -->
+  <aside id="cart-modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Keranjang">
+      <header class="modal-header">
+        <h4>Keranjang Anda</h4>
+        <button id="close-cart" class="close-btn" aria-label="Tutup">✕</button>
+      </header>
+      <div class="modal-body" id="cart-items"></div>
+      <footer class="modal-footer">
+        <div class="cart-summary" id="cart-summary"></div>
+        <button id="checkout" class="btn primary">Checkout</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Booking modal -->
+  <aside id="booking-modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Booking Program">
+      <header class="modal-header">
+        <h4>Booking Program Eduwisata</h4>
+        <button id="close-booking" class="close-btn" aria-label="Tutup">✕</button>
+      </header>
+      <div class="modal-body">
+        <form id="booking-form">
+          <label for="program-select">Pilih Paket</label>
+          <select id="program-select" required></select>
+
+          <label for="visit-date">Tanggal Kunjungan</label>
+          <input id="visit-date" type="date" required>
+
+          <label for="visitor-count">Jumlah Pengunjung</label>
+          <input id="visitor-count" type="number" min="1" value="1" required>
+
+          <div class="capacity-info" id="booking-availability"></div>
+
+          <label for="contact-name">Nama Kontak</label>
+          <input id="contact-name" type="text" required>
+
+          <label for="contact-phone">No. Telp / WhatsApp</label>
+          <input id="contact-phone" type="tel" required>
+
+          <button class="btn primary" type="submit">Konfirmasi Booking</button>
+        </form>
+        <div class="booking-result" id="booking-result" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; Taman Kehati Indramayu — Ecoshop Demo. Built for competition concept.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
